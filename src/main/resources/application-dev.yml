@@ -1,0 +1,29 @@
+# =============================================
+# SpendWise — Development Profile
+# =============================================
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/spendwise
+    username: spendwise_user
+    password: localpassword
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    clean-disabled: false  # Allow clean in dev
+
+# Dev JWT secret (longer than 256 bits)
+jwt:
+  secret: dev-secret-key-for-local-development-only-must-be-at-least-256-bits-long-here
+
+# Logging
+logging:
+  level:
+    com.spendwise: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

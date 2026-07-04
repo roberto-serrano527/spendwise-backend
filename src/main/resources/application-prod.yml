@@ -1,0 +1,36 @@
+# =============================================
+# SpendWise — Production Profile
+# =============================================
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    clean-disabled: true  # Never allow clean in production
+
+# JWT (must be set via environment variable)
+jwt:
+  secret: ${JWT_SECRET}
+
+# Telegram
+telegram:
+  bot:
+    enabled: true
+
+# Logging
+logging:
+  level:
+    com.spendwise: INFO
+    org.springframework.security: WARN
+    root: WARN

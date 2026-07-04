@@ -1,0 +1,49 @@
+# =============================================
+# SpendWise — Application Configuration (Base)
+# =============================================
+
+spring:
+  application:
+    name: spendwise
+
+  # JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: validate  # Flyway manages schema
+    open-in-view: false   # Best practice: disable OSIV
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  # Flyway
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  # Jackson
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+# JWT Config
+jwt:
+  secret: ${JWT_SECRET:default-dev-secret-key-change-in-production-min-256-bits-long!!}
+  access-token-expiration: 900000    # 15 minutes in ms
+  refresh-token-expiration: 604800000 # 7 days in ms
+
+# Telegram Bot Config
+telegram:
+  bot:
+    token: ${TELEGRAM_BOT_TOKEN:disabled}
+    username: ${TELEGRAM_BOT_USERNAME:SpendWiseBot}
+    enabled: ${TELEGRAM_BOT_ENABLED:false}
+
+# Server
+server:
+  port: 8080
+  servlet:
+    context-path: /api
