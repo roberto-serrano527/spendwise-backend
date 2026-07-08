@@ -37,10 +37,31 @@ public class CreditCardService {
                 .user(user)
                 .alias(request.alias())
                 .lastFourDigits(request.lastFourDigits())
+                .cardType(request.cardType())
                 .cutOffDay(request.cutOffDay())
                 .paymentDueDay(request.paymentDueDay())
                 .creditLimit(request.creditLimit())
                 .build();
+
+        card = creditCardRepository.save(card);
+        return toResponse(card);
+    }
+
+    @Transactional
+    public CreditCardResponse updateCard(UUID userId, UUID cardId, CreditCardRequest request) {
+        CreditCard card = creditCardRepository.findById(cardId)
+                .orElseThrow(() -> new ResourceNotFoundException("Tarjeta no encontrada"));
+
+        if (!card.getUser().getId().equals(userId)) {
+            throw new ResourceNotFoundException("Tarjeta no encontrada");
+        }
+
+        card.setAlias(request.alias());
+        card.setLastFourDigits(request.lastFourDigits());
+        card.setCardType(request.cardType());
+        card.setCutOffDay(request.cutOffDay());
+        card.setPaymentDueDay(request.paymentDueDay());
+        card.setCreditLimit(request.creditLimit());
 
         card = creditCardRepository.save(card);
         return toResponse(card);
@@ -64,6 +85,7 @@ public class CreditCardService {
                 card.getId(),
                 card.getAlias(),
                 card.getLastFourDigits(),
+                card.getCardType(),
                 card.getCutOffDay(),
                 card.getPaymentDueDay(),
                 card.getCreditLimit(),

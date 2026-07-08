@@ -40,6 +40,11 @@ public class CreditCard {
     @Column(name = "credit_limit", precision = 12, scale = 2)
     private BigDecimal creditLimit;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "card_type", nullable = false, length = 20)
+    @Builder.Default
+    private CardType cardType = CardType.CREDIT;
+
     @Column(name = "is_active", nullable = false)
     @Builder.Default
     private Boolean isActive = true;

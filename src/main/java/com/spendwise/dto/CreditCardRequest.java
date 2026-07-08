@@ -1,5 +1,6 @@
 package com.spendwise.dto;
 
+import com.spendwise.model.CardType;
 import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
@@ -11,6 +12,9 @@ public record CreditCardRequest(
 
         @Size(min = 4, max = 4, message = "Ingresa los últimos 4 dígitos")
         String lastFourDigits,
+
+        @NotNull(message = "El tipo de tarjeta es requerido")
+        CardType cardType,
 
         @NotNull(message = "El día de corte es requerido")
         @Min(1) @Max(31)
