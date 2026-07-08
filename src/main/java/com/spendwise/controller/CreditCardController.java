@@ -49,6 +49,16 @@ public class CreditCardController {
         return ResponseEntity.noContent().build();
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<CreditCardResponse> updateCard(
+            Authentication authentication,
+            @PathVariable UUID id,
+            @Valid @RequestBody CreditCardRequest request
+    ) {
+        UUID userId = resolveUserId(authentication);
+        return ResponseEntity.ok(creditCardService.updateCard(userId, id, request));
+    }
+
     private UUID resolveUserId(Authentication authentication) {
         String email = authentication.getName();
         User user = userRepository.findByEmail(email)

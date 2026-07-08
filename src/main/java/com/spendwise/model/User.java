@@ -32,7 +32,7 @@ public class User {
 
     @Column(nullable = false, length = 3)
     @Builder.Default
-    private String currency = "USD";
+    private String currency = "MXN";
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
